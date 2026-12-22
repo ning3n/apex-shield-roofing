@@ -117,3 +117,25 @@ quoteForm.addEventListener("submit", (event) => {
 });
 
 updateEstimate();
+
+const revealTargets = document.querySelectorAll("[data-reveal]");
+const prefersReducedMotion =
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length > 0) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+  );
+
+  revealTargets.forEach((target) => revealObserver.observe(target));
+  document.documentElement.classList.add("motion-ready");
+}
