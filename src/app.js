@@ -39,6 +39,7 @@ quoteSuccessDialog.addEventListener("close", () => {
   quoteForm.reset();
   updateEstimate();
   setFormStatus("");
+  window.scrollTo(0, 0);
 });
 
 const contactFields = {
