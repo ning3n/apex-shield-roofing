@@ -20,10 +20,26 @@ const calculator = document.querySelector("#roof-estimator");
 const quoteForm = document.querySelector("#quote-form");
 const quoteFormStatus = document.querySelector("#quote-form-status");
 const quoteSubmitButton = document.querySelector("#quote-submit");
+const quoteSuccessDialog = document.querySelector("#quote-success-dialog");
+const quoteSuccessCloseButton = document.querySelector("#quote-success-close");
 
-if (!calculator || !quoteForm || !quoteFormStatus || !quoteSubmitButton) {
+if (
+  !calculator ||
+  !quoteForm ||
+  !quoteFormStatus ||
+  !quoteSubmitButton ||
+  !quoteSuccessDialog ||
+  !quoteSuccessCloseButton
+) {
   throw new Error("Roof estimator or quote form markup is missing.");
 }
+
+quoteSuccessCloseButton.addEventListener("click", () => quoteSuccessDialog.close());
+quoteSuccessDialog.addEventListener("close", () => {
+  quoteForm.reset();
+  updateEstimate();
+  setFormStatus("");
+});
 
 const contactFields = {
   name: quoteForm.querySelector("#quote-name"),
@@ -201,9 +217,8 @@ quoteForm.addEventListener("submit", async (event) => {
       throw new Error("Web3Forms did not accept the request.");
     }
 
-    quoteForm.reset();
-    updateEstimate();
-    setFormStatus("Thanks — your request was sent. We’ll be in touch.", "success");
+    setFormStatus("");
+    quoteSuccessDialog.showModal();
   } catch {
     setFormStatus(
       "We couldn’t send your request. Check your connection and try again; your entries are still here.",
