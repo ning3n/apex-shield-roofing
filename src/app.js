@@ -19,9 +19,21 @@ const pricingExamples = {
 const calculator = document.querySelector("#roof-estimator");
 const quoteForm = document.querySelector("#quote-form");
 const quoteFormStatus = document.querySelector("#quote-form-status");
+const quoteSubmitButton = document.querySelector("#quote-submit");
 
-if (!calculator || !quoteForm || !quoteFormStatus) {
+if (!calculator || !quoteForm || !quoteFormStatus || !quoteSubmitButton) {
   throw new Error("Roof estimator or quote form markup is missing.");
+}
+
+const contactFields = {
+  name: quoteForm.querySelector("#quote-name"),
+  phone: quoteForm.querySelector("#quote-phone"),
+  email: quoteForm.querySelector("#quote-email"),
+  address: quoteForm.querySelector("#quote-address"),
+};
+
+if (Object.values(contactFields).some((field) => !field)) {
+  throw new Error("Quote form contact fields are missing.");
 }
 
 const controls = {
@@ -55,6 +67,13 @@ const state = {
   material: controls.material.value,
   urgency: controls.urgency.value,
 };
+
+function setFormStatus(message, type = "info") {
+  quoteFormStatus.textContent = message;
+  quoteFormStatus.dataset.state = type;
+  quoteFormStatus.setAttribute("role", type === "error" ? "alert" : "status");
+  quoteFormStatus.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+}
 
 function formatRange(minimum, maximum) {
   return `${currency.format(minimum)}–${currency.format(maximum)}`;
@@ -111,12 +130,109 @@ Object.values(controls).forEach((control) => {
   control.addEventListener("change", updateEstimate);
 });
 
-quoteForm.addEventListener("submit", (event) => {
+function validateContactFields() {
+  contactFields.name.setCustomValidity(
+    contactFields.name.value.trim() ? "" : "Please enter your name.",
+  );
+
+  const email = contactFields.email.value.trim();
+  contactFields.email.setCustomValidity(
+    !email
+      ? "Please enter your email address."
+      : contactFields.email.validity.typeMismatch
+        ? "Enter a valid email address."
+        : "",
+  );
+
+  const phoneDigits = contactFields.phone.value.replace(/\D/g, "");
+  contactFields.phone.setCustomValidity(
+    phoneDigits.length >= 10 && phoneDigits.length <= 15
+      ? ""
+      : "Enter a phone number with 10 to 15 digits.",
+  );
+
+  contactFields.address.setCustomValidity(
+    contactFields.address.value.trim() ? "" : "Please enter the service address.",
+  );
+
+  return quoteForm.reportValidity();
+}
+
+Object.values(contactFields).forEach((field) => {
+  field.addEventListener("input", () => {
+    field.setCustomValidity("");
+    setFormStatus("");
+  });
+});
+
+const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || "";
+
+quoteForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  quoteFormStatus.textContent = "Submission is not configured. No information was sent.";
+
+  if (!validateContactFields()) {
+    setFormStatus("Please correct the highlighted fields and try again.", "error");
+    return;
+  }
+
+  if (!web3FormsAccessKey) {
+    setFormStatus(
+      "The quote form isn’t connected yet. No information was sent. Please contact the roofing team directly.",
+      "error",
+    );
+    return;
+  }
+
+  const formData = new FormData(quoteForm);
+  formData.set("access_key", web3FormsAccessKey);
+  quoteForm.setAttribute("aria-busy", "true");
+  quoteSubmitButton.disabled = true;
+  quoteSubmitButton.textContent = "Sending...";
+  setFormStatus("Sending your request...");
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData,
+    });
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error("Web3Forms did not accept the request.");
+    }
+
+    quoteForm.reset();
+    updateEstimate();
+    setFormStatus("Thanks — your request was sent. We’ll be in touch.", "success");
+  } catch {
+    setFormStatus(
+      "We couldn’t send your request. Check your connection and try again; your entries are still here.",
+      "error",
+    );
+  } finally {
+    quoteForm.removeAttribute("aria-busy");
+    quoteSubmitButton.disabled = false;
+    quoteSubmitButton.textContent = "Send quote request";
+  }
 });
 
 updateEstimate();
+
+const comparisonFrame = document.querySelector("#roof-comparison");
+const comparisonRange = document.querySelector("#roof-comparison-range");
+
+if (!comparisonFrame || !comparisonRange) {
+  throw new Error("Roof comparison slider markup is missing.");
+}
+
+function updateComparison() {
+  const position = Number(comparisonRange.value);
+  comparisonFrame.style.setProperty("--comparison-position", `${position}%`);
+  comparisonRange.setAttribute("aria-valuetext", `After photo begins at ${position} percent`);
+}
+
+comparisonRange.addEventListener("input", updateComparison);
+updateComparison();
 
 const revealTargets = document.querySelectorAll("[data-reveal]");
 const prefersReducedMotion =
