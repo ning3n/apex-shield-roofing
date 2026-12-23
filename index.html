@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Roof repair, replacement, and storm damage inspection for Austin homeowners. Get clear next steps from Apex Shield Roofing."
+    />
+    <title>Apex Shield Roofing | Austin, TX</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :where(a, button, input, textarea, select):focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      .roof-comparison__after {
+        clip-path: inset(0 0 0 var(--comparison-position, 50%));
+      }
+
+      .roof-comparison__divider {
+        left: var(--comparison-position, 50%);
+        transform: translateX(-50%);
+      }
+
+      .roof-comparison__range {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: ew-resize;
+        opacity: 0;
+      }
+
+      #quote-success-dialog {
+        width: min(26rem, calc(100vw - 2rem));
+        max-width: none;
+        margin: auto;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        border-radius: 1.25rem;
+        box-shadow: 0 24px 64px rgb(15 23 42 / 28%);
+      }
+
+      #quote-success-dialog::backdrop {
+        background: rgb(15 23 42 / 72%);
+      }
+
+      #quote-form-status[data-state="error"] {
+        color: #b91c1c;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+
+        .motion-ready [data-reveal] {
+          opacity: 0;
+          transform: translateY(1rem);
+          transition:
+            opacity 550ms ease,
+            transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .motion-ready [data-reveal].is-visible,
+        .motion-ready [data-reveal]:focus-within {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .motion-button {
+          transition:
+            transform 160ms ease,
+            box-shadow 160ms ease;
+        }
+
+        .motion-button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 18px rgb(15 23 42 / 16%);
+        }
+
+        .motion-button:active {
+          transform: translateY(0);
+        }
+
+        .motion-card {
+          transition:
+            transform 180ms ease,
+            box-shadow 180ms ease;
+        }
+
+        .motion-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 16px 28px rgb(15 23 42 / 10%);
+        }
+
+        .motion-ready [data-reveal].motion-card:hover {
+          transform: translateY(-4px);
+        }
+
+        .photo-zoom img {
+          transition: transform 600ms ease;
+        }
+
+        .photo-zoom:hover img {
+          transform: scale(1.035);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white font-sans text-slate-900 antialiased">
+    <a
+      class="sr-only z-[60] rounded bg-white px-4 py-3 text-slate-950 focus:fixed focus:left-4 focus:top-4 focus:not-sr-only"
+      href="#main-content"
+    >
+      Skip to main content
+    </a>
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
+      >
+        <a class="flex items-center gap-2 self-start" href="#main-content" aria-label="Apex Shield Roofing home">
+          <svg
+            aria-hidden="true"
+            class="h-8 w-8 text-amber-600"
+            viewBox="0 0 32 32"
+            fill="none"
+          >
+            <path d="M4 15.5 16 5l12 10.5v12H4v-12Z" stroke="currentColor" stroke-width="2.5" />
+            <path d="m10 15 6-5 6 5v12H10V15Z" fill="currentColor" />
+          </svg>
+          <span class="text-lg font-extrabold tracking-tight text-slate-950">APEX SHIELD</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden items-center gap-7 lg:flex">
+          <a class="text-sm font-semibold text-slate-700 hover:text-amber-700" href="#services">Services</a>
+          <a class="text-sm font-semibold text-slate-700 hover:text-amber-700" href="#reviews">Reviews &amp; trust</a>
+        </nav>
+
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-end">
+          <a
+            class="motion-button inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-bold text-slate-900 transition hover:border-slate-500 hover:bg-slate-50 sm:px-4"
+            href="tel:REPLACE_WITH_VERIFIED_PHONE_NUMBER"
+            aria-label="Call Apex Shield Roofing. Replace the placeholder phone number before launch."
+          >
+            <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 4h3l2 5-2.5 1.5a15 15 0 0 0 6 6L15 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            </svg>
+            <span>Call</span>
+            <span class="hidden text-xs font-medium text-slate-600 sm:inline">[add verified number]</span>
+          </a>
+          <a
+            class="motion-button inline-flex min-h-11 items-center justify-center rounded-lg bg-amber-400 px-3 text-center text-sm font-extrabold text-slate-950 transition hover:bg-amber-300 sm:px-5"
+            href="#estimate"
+          >
+            Get Instant Estimate
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section
+        aria-labelledby="hero-title"
+        class="overflow-hidden bg-slate-950 text-white"
+      >
+        <div
+          class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28"
+        >
+          <div class="max-w-2xl" data-reveal>
+            <p class="mb-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-amber-300">
+              <span aria-hidden="true" class="h-2 w-2 rounded-full bg-amber-400"></span>
+              Austin, Texas · Residential roofing
+            </p>
+            <h1 id="hero-title" class="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              A stronger roof starts with <span class="text-amber-300">clear answers.</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+              From a stubborn leak to a full roof replacement, get straightforward guidance on what your Austin home needs next.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                class="motion-button inline-flex min-h-12 items-center justify-center rounded-lg bg-amber-400 px-6 text-base font-extrabold text-slate-950 transition hover:bg-amber-300"
+                href="#estimate"
+              >
+                Get Instant Estimate
+              </a>
+              <a
+                class="motion-button inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-600 px-6 text-base font-bold text-white transition hover:border-slate-400 hover:bg-white/5"
+                href="#services"
+              >
+                Explore roofing services
+              </a>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">
+              Estimates are arranged directly with the team. Replace the phone placeholder before launch.
+            </p>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-lg lg:ml-auto" data-reveal>
+            <figure class="photo-zoom relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl">
+              <img
+                class="h-[320px] w-full object-cover sm:h-[440px]"
+                src="https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+                srcset="
+                  https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&amp;fit=crop&amp;w=400&amp;q=75 400w,
+                  https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&amp;fit=crop&amp;w=640&amp;q=75 640w,
+                  https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&amp;fit=crop&amp;w=815&amp;q=75 815w
+                "
+                sizes="(min-width: 640px) 512px, calc(100vw - 32px)"
+                width="815"
+                height="800"
+                alt="Roofing worker using a power drill while working on a roof."
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent p-6 pt-20 sm:p-8 sm:pt-24">
+                <p class="text-sm font-bold uppercase tracking-[0.14em] text-amber-300">Roofing work, up close</p>
+                <p class="mt-2 text-xl font-extrabold text-white">Repairs, replacements, and storm concerns.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-title" class="bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div class="max-w-2xl" data-reveal>
+            <p class="text-sm font-extrabold uppercase tracking-[0.16em] text-amber-700">Roofing services</p>
+            <h2 id="services-title" class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              Practical help for the roof over your head.
+            </h2>
+            <p class="mt-4 text-lg leading-8 text-slate-600">
+              Every roof is different. Start with the issue you are seeing and get a clear path forward.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <article class="motion-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7" data-reveal>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                  <path d="m3 11 9-7 9 7v9h-6v-6H9v6H3v-9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                  <path d="m14 7-3 5h3l-2 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-slate-950">Roof repairs</h3>
+              <p class="mt-3 leading-7 text-slate-600">
+                Track down leaks, damaged shingles, and other trouble spots before deciding what repair makes sense.
+              </p>
+            </article>
+
+            <article class="motion-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7" data-reveal>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                  <path d="m3 11 9-7 9 7v9H3v-9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                  <path d="M7 14h10M7 17h10" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-slate-950">Roof replacement</h3>
+              <p class="mt-3 leading-7 text-slate-600">
+                Compare materials, understand the scope, and plan a roof replacement around your home’s needs.
+              </p>
+            </article>
+
+            <article class="motion-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7" data-reveal>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v3m0 12v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+                  <path d="M12 8v4l2.5 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-slate-950">Storm damage inspections</h3>
+              <p class="mt-3 leading-7 text-slate-600">
+                After hail or high winds, get visible roof concerns checked and learn what to address next.
+              </p>
+            </article>
+          </div>
+
+          <figure class="photo-zoom mt-10 grid overflow-hidden rounded-2xl bg-slate-950 shadow-lg md:grid-cols-2" data-reveal>
+            <img
+              class="h-56 w-full object-cover sm:h-72 md:h-full"
+              src="https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+              srcset="
+                https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w,
+                https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=720&amp;q=75 720w,
+                https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
+                https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w
+              "
+              sizes="(min-width: 768px) 50vw, calc(100vw - 32px)"
+              width="3072"
+              height="2304"
+              alt="Close-up pattern of dark gray roof tiles."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="flex flex-col justify-center p-6 text-white sm:p-8 lg:p-10">
+              <p class="text-sm font-bold uppercase tracking-[0.14em] text-amber-300">Materials matter</p>
+              <p class="mt-3 text-2xl font-extrabold">The right roofing material starts with the home and its needs.</p>
+              <p class="mt-3 leading-7 text-slate-300">
+                Explore material options with a clear view of the condition, design, and priorities of your project.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="comparison-title" class="bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div class="max-w-2xl" data-reveal>
+            <p class="text-sm font-extrabold uppercase tracking-[0.16em] text-amber-700">Roof repair comparison</p>
+            <h2 id="comparison-title" class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              Drag to compare roof conditions.
+            </h2>
+            <p class="mt-4 text-lg leading-8 text-slate-600">
+              Use the slider or arrow keys to reveal more of each illustrative roof photo.
+            </p>
+          </div>
+
+          <figure class="mt-8" data-reveal>
+            <div
+              id="roof-comparison"
+              class="roof-comparison relative h-64 overflow-hidden rounded-2xl bg-slate-800 shadow-lg sm:h-96"
+              style="--comparison-position: 50%"
+            >
+              <img
+                class="absolute inset-0 h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1678020706579-de8ce9e33ca8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+                srcset="
+                  https://images.unsplash.com/photo-1678020706579-de8ce9e33ca8?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w,
+                  https://images.unsplash.com/photo-1678020706579-de8ce9e33ca8?auto=format&amp;fit=crop&amp;w=720&amp;q=75 720w,
+                  https://images.unsplash.com/photo-1678020706579-de8ce9e33ca8?auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
+                  https://images.unsplash.com/photo-1678020706579-de8ce9e33ca8?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w
+                "
+                sizes="(min-width: 1280px) 1216px, calc(100vw - 32px)"
+                width="3510"
+                height="2403"
+                alt="Illustrative close-up of moss growing across roof tiles."
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+              <div class="roof-comparison__after absolute inset-0" aria-hidden="true">
+                <img
+                  class="h-full w-full object-cover"
+                  src="https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
+                  srcset="
+                    https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w,
+                    https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=720&amp;q=75 720w,
+                    https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=960&amp;q=75 960w,
+                    https://images.unsplash.com/photo-1518736346281-76873166a64a?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w
+                  "
+                  sizes="(min-width: 1280px) 1216px, calc(100vw - 32px)"
+                  width="3072"
+                  height="2304"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
+              <span class="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-slate-950/85 px-3 py-1.5 text-sm font-bold text-white">
+                Before
+              </span>
+              <span class="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-slate-950/85 px-3 py-1.5 text-sm font-bold text-white">
+                After
+              </span>
+              <span
+                class="roof-comparison__divider pointer-events-none absolute inset-y-0 z-20 w-1 bg-white shadow-[0_0_8px_rgb(0_0_0_/_40%)]"
+                aria-hidden="true"
+              >
+                <span class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-amber-600 text-white shadow-lg">
+                  <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                    <path d="m9 6-6 6 6 6m6-12 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                  </svg>
+                </span>
+              </span>
+              <label class="sr-only" for="roof-comparison-range">
+                Compare illustrative roof photos before and after repair
+              </label>
+              <input
+                id="roof-comparison-range"
+                class="roof-comparison__range z-30"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-valuetext="After photo begins at 50 percent"
+              />
+            </div>
+            <figcaption class="mt-3 text-sm leading-6 text-slate-600">
+              Illustrative stock photos only—not a matched before-and-after project or a documented Apex Shield repair.
+              Photos by
+              <a class="font-semibold underline hover:text-amber-700" href="https://unsplash.com/photos/moss-growing-on-the-roof-of-a-building-ug4M0QlUhiM" target="_blank" rel="noreferrer">Alvaro Araoz</a>
+              and
+              <a class="font-semibold underline hover:text-amber-700" href="https://unsplash.com/photos/dark-grey-roof-tiles-pattern-m_vEaZizd2s" target="_blank" rel="noreferrer">Michael Jasmund</a>
+              on Unsplash.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="estimate" aria-labelledby="estimator-title" class="bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div class="max-w-3xl" data-reveal>
+            <p class="text-sm font-extrabold uppercase tracking-[0.16em] text-amber-700">Roof estimate calculator</p>
+            <h2 id="estimator-title" class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              Get a starting range for your roofing project.
+            </h2>
+            <p class="mt-4 text-lg leading-8 text-slate-600">
+              Choose a roof size, material, and timing to see an itemized planning estimate. These sample rates are not Apex Shield Roofing prices or a quote.
+            </p>
+          </div>
+
+          <div id="roof-estimator" class="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal>
+              <h3 class="text-xl font-extrabold text-slate-950">Project details</h3>
+              <div class="mt-6 grid grid-cols-1 gap-5">
+                <div>
+                  <label for="roof-size" class="block text-sm font-bold text-slate-800">Approximate roof size</label>
+                  <select
+                    id="roof-size"
+                    name="roofSize"
+                    class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="small">Small — 1,000–1,500 sq ft</option>
+                    <option value="medium">Medium — 1,500–2,500 sq ft</option>
+                    <option value="large">Large — 2,500–4,000 sq ft</option>
+                  </select>
+                  <p class="mt-2 text-sm leading-6 text-slate-500">Use estimated roof surface area, not your home's interior floor area.</p>
+                </div>
+
+                <div>
+                  <label for="roof-material" class="block text-sm font-bold text-slate-800">Roofing material</label>
+                  <select
+                    id="roof-material"
+                    name="material"
+                    class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="asphalt">Asphalt shingles</option>
+                    <option value="metal">Metal roofing</option>
+                    <option value="tile">Tile roofing</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="roof-urgency" class="block text-sm font-bold text-slate-800">Timing</label>
+                  <select
+                    id="roof-urgency"
+                    name="urgency"
+                    class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="routine">Routine</option>
+                    <option value="urgent">Urgent leak</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950 p-6 text-white shadow-sm sm:p-8" data-reveal>
+              <p class="text-sm font-bold uppercase tracking-[0.14em] text-amber-300">Provisional planning estimate</p>
+              <p
+                id="estimate-range"
+                class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                Calculating example range…
+              </p>
+              <dl class="mt-7 space-y-4 border-t border-white/15 pt-5 text-sm">
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-slate-300">Roof surface</dt>
+                  <dd id="estimate-size" class="text-right font-semibold text-white"></dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-slate-300">Material rate</dt>
+                  <dd id="estimate-material" class="text-right font-semibold text-white"></dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-slate-300">Base planning range</dt>
+                  <dd id="estimate-base" class="text-right font-semibold text-white"></dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-slate-300">Timing adjustment</dt>
+                  <dd id="estimate-adjustment" class="text-right font-semibold text-white"></dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 border-t border-white/15 pt-4">
+                  <dt class="font-bold text-white">Estimated total</dt>
+                  <dd id="estimate-total" class="text-right font-extrabold text-amber-300"></dd>
+                </div>
+              </dl>
+              <p class="mt-6 text-sm leading-6 text-slate-300">
+                Example installed-rate model only—not a quote or leak-repair price. Actual costs depend on roof condition, pitch, access, tear-off, and other project details.
+              </p>
+            </div>
+          </div>
+
+          <form id="quote-form" class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal novalidate>
+            <div class="max-w-2xl">
+              <h3 class="text-2xl font-extrabold text-slate-950">Continue with your estimate</h3>
+              <p class="mt-2 leading-7 text-slate-600">
+                Your estimate summary is included with your request. Add a privacy notice before collecting live inquiries.
+              </p>
+            </div>
+            <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div data-reveal>
+                <label for="quote-name" class="block text-sm font-bold text-slate-800">Name</label>
+                <input
+                  id="quote-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+              <div>
+                <label for="quote-phone" class="block text-sm font-bold text-slate-800">Phone</label>
+                <input
+                  id="quote-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                  class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+              <div>
+                <label for="quote-email" class="block text-sm font-bold text-slate-800">Email</label>
+                <input
+                  id="quote-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label for="quote-address" class="block text-sm font-bold text-slate-800">Service address</label>
+                <input
+                  id="quote-address"
+                  name="address"
+                  type="text"
+                  autocomplete="street-address"
+                  required
+                  class="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label for="estimate-summary" class="block text-sm font-bold text-slate-800">Your estimate summary</label>
+                <textarea
+                  id="estimate-summary"
+                  name="estimateSummary"
+                  rows="7"
+                  readonly
+                  aria-describedby="estimate-summary-note"
+                  class="mt-2 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 font-mono text-sm leading-6 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                ></textarea>
+                <p id="estimate-summary-note" class="mt-2 text-sm text-slate-500">
+                  Updates automatically when you change the calculator options.
+                </p>
+              </div>
+            </div>
+            <div class="hidden" aria-hidden="true">
+              <label for="quote-botcheck">Leave this field empty</label>
+              <input id="quote-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="subject" value="Apex Shield Roofing quote request" />
+            <p
+              id="quote-form-status"
+              class="mt-5 min-h-6 text-sm leading-6 text-slate-600"
+              role="status"
+              aria-live="polite"
+              data-state="info"
+            ></p>
+            <button
+              id="quote-submit"
+              class="motion-button mt-4 min-h-12 rounded-lg bg-amber-600 px-5 font-bold text-white hover:bg-amber-700 disabled:cursor-wait disabled:opacity-60"
+              type="submit"
+            >
+              Send quote request
+            </button>
+          </form>
+          <dialog
+            id="quote-success-dialog"
+            class="bg-white text-slate-900"
+            aria-labelledby="quote-success-title"
+            aria-describedby="quote-success-message"
+          >
+            <div class="px-7 pb-7 pt-8 text-center sm:px-8">
+              <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-500 ring-8 ring-white">
+                <svg
+                  class="h-14 w-14 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              </div>
+              <h2 id="quote-success-title" class="mt-5 text-3xl font-black tracking-tight text-slate-950">
+                Thanks for your submission
+              </h2>
+              <p id="quote-success-message" class="mt-3 text-sm leading-6 text-slate-600">
+                Our team received your information and we will be in touch to the phone number you provided within the next 24 hours
+              </p>
+            </div>
+            <button
+              id="quote-success-close"
+              class="min-h-14 w-full border-t border-slate-200 bg-slate-300 px-5 py-3 text-xl font-medium text-slate-900 hover:bg-slate-400"
+              type="button"
+            >
+              Close
+            </button>
+          </dialog>
+        </div>
+      </section>
+
+      <section id="reviews" aria-labelledby="reviews-title" class="bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p class="text-sm font-extrabold uppercase tracking-[0.16em] text-amber-700">Reviews &amp; trust</p>
+              <h2 id="reviews-title" class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+                Trust is earned—and backed by real details.
+              </h2>
+              <p class="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+                We’re making room for the customer feedback and business credentials you can verify before they go live.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <div class="rounded-full border border-dashed border-slate-400 px-4 py-2 text-sm font-semibold text-slate-700">
+                  Add verified credentials
+                </div>
+                <div class="rounded-full border border-dashed border-slate-400 px-4 py-2 text-sm font-semibold text-slate-700">
+                  Add review source and link
+                </div>
+              </div>
+            </div>
+
+            <div class="motion-card rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8" data-reveal>
+              <div class="rounded-xl border border-dashed border-slate-300 bg-white p-5 sm:p-6">
+                <p class="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-500">Customer review placeholder</p>
+                <blockquote class="mt-4 text-lg font-semibold leading-8 text-slate-800">
+                  Add an approved, verbatim customer review here before launch.
+                </blockquote>
+                <p class="mt-4 text-sm text-slate-600">[Customer name and location — publish with permission]</p>
+              </div>
+              <div class="mt-6">
+                <h3 class="text-xl font-extrabold text-slate-950">Ready to talk about your roof?</h3>
+                <p class="mt-2 leading-7 text-slate-600">
+                  Call the team to discuss your project and arrange an estimate.
+                </p>
+                <a
+                  class="motion-button mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-slate-950 px-5 text-center font-extrabold text-white transition hover:bg-slate-800 sm:w-auto"
+                  href="tel:REPLACE_WITH_VERIFIED_PHONE_NUMBER"
+                  aria-label="Call Apex Shield Roofing. Replace the placeholder phone number before launch."
+                >
+                  Call to arrange an estimate
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-300">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p class="font-bold text-white">Apex Shield Roofing</p>
+        <p>Austin, Texas · Replace contact, review, and credential placeholders before launch.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
